@@ -1,16 +1,6 @@
-# FAA wildlife strikes | Group 1
+# FAA wildlife strikes
 
 Our team studied changes in reported strikes across time and airports. The project used Oracle 19c and prepared CSV exports for Tableau. This folder reconstructs the workflow from our SQL guide, including the team’s relational DDL, loading code and corrections. The extra comparison in script 18 excludes the partial year.
-
-## Running the project
-
-For a quick trial, run [the standalone SQLite example](demo_sqlite.sql) in a new SQLite session. It uses four fictional reports. The Oracle workflow below requires the project extract and matching source columns.
-
-1. Use a fresh Oracle schema. Import the [FAA extract](https://wildlife.faa.gov/) as UTF-8 CSV into FAA2025_2. Verify the imported headers and types against scripts 05–07. The original input used SIZE, a timestamp for TIME, and a date for INCIDENT_DATE.
-2. Run script 01 in sections. Verify the table names before enabling the commented rename. Confirm the source IDs are present and unique. If FAA2025_RAW already exists, skip the rename and check the existing table.
-3. Run 02–07 once to create and populate seven relational tables. Review the parent attribute choices where several labels occur for one ID. MAX selects a value without resolving disagreements.
-4. Run 08–11 to build six dimensions and the fact table. Stop if an incident links to multiple airports. Resolve the duplicates before loading facts with 12. Several scripts commit changes. If the warehouse is populated, start at 13.
-5. Reconcile counts, known costs and downtime with 13. Use 14–18 for reporting. Export the airport and monthly result grids from 15 and 16 separately as CSV.
 
 ## Script index
 
