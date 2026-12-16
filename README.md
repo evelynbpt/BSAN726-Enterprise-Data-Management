@@ -10,8 +10,8 @@ Our team used Oracle to explore when and where aircraft wildlife strikes were re
 
 Our project guide records 17,352 reports in 2019, 11,627 in 2020 and 22,362 in 2024. The decline in 2020 raises a question about flight volume. To compare risk per flight, we would need flight counts for the same periods. Our extract ended on August 18, 2025, so the annual comparisons stop at 2024.
 
-- [Oracle analysis](faa-project/analysis_oracle.sql) contains selected read-only queries adapted from our team guide. These require the populated Oracle 19c project tables. The queries check report counts, missing keys and known costs, then compare years, airports, months and seasons.
-- [SQLite walkthrough](faa-project/demo_sqlite.sql) runs the same checks on four fictional reports. The example uses only the columns needed by the queries. Look for one missing airport key and a 50% drop from two reports to one. The partial 2025 record appears in the data checks and is excluded from the annual comparison.
+- [Full Oracle project and script index](faa-project/README.md) — import checks, relational design, data loading, six dimensions, fact ETL, reconciliation, trend analysis and Tableau exports.
+- [SQLite walkthrough](faa-project/demo_sqlite.sql) demonstrates selected checks on four fictional reports. The example uses only the columns needed by the queries. Look for one missing airport key and a 50% drop from two reports to one. The partial 2025 record appears in the data checks and is excluded from the annual comparison.
 
 [FAA Wildlife Strike Database](https://wildlife.faa.gov/) · Original data source
 
@@ -34,4 +34,4 @@ sqlite3 -header -column :memory: < practice/warehouse_checks.sql
 sqlite3 -header -column :memory: < practice/wildlife_strikes.sql
 ```
 
-The Oracle analysis draws on shared group work. The SQLite examples are AI-assisted adaptations for practice. This repository omits the original data, assignment prompts and team setup scripts.
+The Oracle analysis draws on shared group work. The SQLite examples are AI-assisted adaptations for practice. This repository omits the original data, assignment prompts and exam materials.

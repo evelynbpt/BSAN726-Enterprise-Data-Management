@@ -1,0 +1,46 @@
+-- BSAN 726 | Group 1 | Oracle 19c
+-- 10. Remaining dimensions
+-- Operator, aircraft and flight phase support analysis across airlines, aircraft models and operational stages.
+
+-- DIM_OPERATOR
+-- Use the existing relational tables; DISTINCT removes repeated aircraft types or phases where needed.
+CREATE TABLE DIM_OPERATOR (
+    OPERATOR_KEY NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    OPID VARCHAR2(20) NOT NULL UNIQUE,
+    OPERATOR_NAME VARCHAR2(200)
+);
+INSERT INTO DIM_OPERATOR (OPID, OPERATOR_NAME)
+SELECT OPID, OPERATOR FROM OPERATOR;
+
+-- DIM_AIRCRAFT
+-- Use the existing relational tables; DISTINCT removes repeated aircraft types or phases where needed.
+CREATE TABLE DIM_AIRCRAFT (
+    AIRCRAFT_KEY NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    AIRCRAFT_TYPE VARCHAR2(200) NOT NULL UNIQUE
+);
+INSERT INTO DIM_AIRCRAFT (AIRCRAFT_TYPE)
+SELECT DISTINCT TRIM(AIRCRAFT) FROM STRIKE_REPORT WHERE TRIM(AIRCRAFT) IS NOT NULL;
+
+-- DIM_FLIGHT_PHASE
+-- Use the existing relational tables; DISTINCT removes repeated aircraft types or phases where needed.
+CREATE TABLE DIM_FLIGHT_PHASE (
+    PHASE_KEY NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    PHASE_OF_FLIGHT VARCHAR2(100) NOT NULL UNIQUE
+);
+INSERT INTO DIM_FLIGHT_PHASE (PHASE_OF_FLIGHT)
+SELECT DISTINCT TRIM(PHASE_OF_FLIGHT) FROM STRIKE_REPORT WHERE TRIM(PHASE_OF_FLIGHT) IS NOT NULL;
+
+-- Verify dimensions
+-- Commit and check the six dimension counts.
+COMMIT;
+SELECT 'DIM_DATE' AS table_name, COUNT(*) AS row_count FROM DIM_DATE
+UNION ALL
+SELECT 'DIM_AIRPORT' AS table_name, COUNT(*) AS row_count FROM DIM_AIRPORT
+UNION ALL
+SELECT 'DIM_SPECIES' AS table_name, COUNT(*) AS row_count FROM DIM_SPECIES
+UNION ALL
+SELECT 'DIM_OPERATOR' AS table_name, COUNT(*) AS row_count FROM DIM_OPERATOR
+UNION ALL
+SELECT 'DIM_AIRCRAFT' AS table_name, COUNT(*) AS row_count FROM DIM_AIRCRAFT
+UNION ALL
+SELECT 'DIM_FLIGHT_PHASE' AS table_name, COUNT(*) AS row_count FROM DIM_FLIGHT_PHASE;
