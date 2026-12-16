@@ -23,15 +23,4 @@ Our project guide records 17,352 reports in 2019, 11,627 in 2020 and 22,362 in 2
 | [Warehouse checks](practice/warehouse_checks.sql) | Both tables show $200 in revenue, but one sale has a missing product key. |
 | [Wildlife repair costs](practice/wildlife_strikes.sql) | Three reports show $6,000, $0 and an unknown cost. The two known values average $3,000. |
 
-## Run the examples
-
-Open the SQLite walkthrough or any practice file in a fresh SQLite session and execute the full script. Each contains its own fictional records. To see every result table from the command line, run the following from the repository root with SQLite installed.
-
-```sh
-sqlite3 -header -column :memory: < faa-project/demo_sqlite.sql
-sqlite3 -header -column :memory: < practice/restaurant_counts.sql
-sqlite3 -header -column :memory: < practice/warehouse_checks.sql
-sqlite3 -header -column :memory: < practice/wildlife_strikes.sql
-```
-
 The Oracle analysis draws on shared group work. The SQLite examples are AI-assisted adaptations for practice. This repository omits the original data, assignment prompts and exam materials.
